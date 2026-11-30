@@ -1,6 +1,21 @@
 {
   "owner": "yc-actions",
   "repo": "yc-obj-storage-upload",
-  "version": "",
-  "url": "https://github.com/yc-actions/yc-obj-storage-upload"
+  "version": "v3.0.1",
+  "commit_sha": "1e8728c7e4d7990cfb7c298c6f11b56b60c4abe6",
+  "url": "https://github.com/yc-actions/yc-obj-storage-upload",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "node_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/node-artifacts/yc-actions/yc-obj-storage-upload/v3.0.1/sha256-917f65bbc1191b53cd03d6b8e627d247226d7a06cf632825ac00faa61a00015f.tar.gz",
+    "sha256": "917f65bbc1191b53cd03d6b8e627d247226d7a06cf632825ac00faa61a00015f",
+    "size_bytes": 13450120
+  },
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/yc-actions/yc-obj-storage-upload/v3.0.1/sha256-c484e25fdb2cff7b356e212e9294618609bfbf18b05ddb42271dfb0e68acdedc.tar.gz",
+    "sha256": "c484e25fdb2cff7b356e212e9294618609bfbf18b05ddb42271dfb0e68acdedc",
+    "size_bytes": 4992323
+  }
 }

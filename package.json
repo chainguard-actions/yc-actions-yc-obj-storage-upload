@@ -1,0 +1,113 @@
+{
+  "name": "yc-actions-yc-obj-storage-upload",
+  "version": "3.0.1",
+  "description": "GitHub Action to upload files to Yandex Cloud Object Storage.",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "bundle": "npm run format:write && npm run package",
+    "ci-test": "jest",
+    "coverage": "make-coverage-badge --output-path ./badges/coverage.svg",
+    "format:write": "prettier --write **/*.ts",
+    "format:check": "prettier --check **/*.ts",
+    "lint": "eslint src/**/*.ts --fix",
+    "package": "ncc build src/index.ts --license licenses.txt",
+    "package:watch": "npm run package -- --watch",
+    "test": "GITHUB_WORKSPACE=__tests__ jest",
+    "all": "npm run format:write && npm run lint && npm run test && npm run coverage && npm run package",
+    "git-tag": "git tag v`cat package.json | jq -r '.version' | awk -F. '{print $1}'` -f &&  git tag v`cat package.json | jq -r '.version'` -f"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yc-actions/yc-sls-function.git"
+  },
+  "keywords": [
+    "actions",
+    "yandex cloud",
+    "S3",
+    "object storage",
+    "upload"
+  ],
+  "author": "Nikolay Matrosov",
+  "license": "MIT",
+  "jest": {
+    "preset": "ts-jest",
+    "verbose": true,
+    "clearMocks": true,
+    "testEnvironment": "node",
+    "moduleFileExtensions": [
+      "js",
+      "ts"
+    ],
+    "testMatch": [
+      "**/*.test.ts"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/dist/"
+    ],
+    "transform": {
+      "^.+\\.ts$": "ts-jest"
+    },
+    "coverageReporters": [
+      "json-summary",
+      "text",
+      "lcov"
+    ],
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "./src/**",
+      "!./src/index.ts"
+    ]
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.1",
+    "@aws-sdk/client-s3": "^3.948.0",
+    "@aws-sdk/lib-storage": "^3.948.0",
+    "@grpc/grpc-js": "^1.14.2",
+    "@smithy/protocol-http": "^5.3.5",
+    "@yandex-cloud/nodejs-sdk": "^2.9.0",
+    "axios": "1.13.2",
+    "glob": "^13.0.0",
+    "mime-types": "^3.0.2",
+    "minimatch": "10.1.1",
+    "minimist": ">=1.2.8",
+    "path-scurry": "^2.0.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.3",
+    "@eslint/js": "^9.39.1",
+    "@stylistic/eslint-plugin-ts": "^4.4.1",
+    "@swc/cli": "^0.7.9",
+    "@swc/core": "^1.15.3",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/mime-types": "^3.0.1",
+    "@types/mustache": "^4.2.6",
+    "@types/node": "24.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.49.0",
+    "@typescript-eslint/parser": "^8.49.0",
+    "@vercel/ncc": "^0.38.4",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.39.1",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-github": "^6.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jest": "^29.2.1",
+    "eslint-plugin-jsonc": "^2.21.0",
+    "eslint-plugin-prettier": "^5.5.4",
+    "globals": "^16.5.0",
+    "jest": "^30.2.0",
+    "js-yaml": "^4.1.1",
+    "make-coverage-badge": "^1.2.0",
+    "prettier": "3.7.4",
+    "prettier-eslint": "^16.4.2",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
